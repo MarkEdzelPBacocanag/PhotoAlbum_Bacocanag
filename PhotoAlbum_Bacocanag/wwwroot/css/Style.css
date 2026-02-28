@@ -1,0 +1,87 @@
+﻿
+body {
+    font-family: 'Arial Rounded MT', sans-serif;
+    background-color: #f0f0f0;
+}
+
+#container
+
+.container {
+    display: inline-flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-direction: column;
+}
+
+.image-container{
+    display: flex;
+    justify-content: space-between;
+}
+
+.title {
+    text-align: center;
+    color: #333;
+}
+
+img {
+    display: flex;
+    height: 250px;
+    width: 180px;
+    margin: 15px;
+    border-radius: 10px;
+    border: solid 1.5px #333;
+}
+
+.imgs {
+    transition: transform 0.2s ease-in-out;
+}
+
+.imgs:hover {
+    transform: scale(1.5);
+    backdrop-filter: blur(2px);
+}
+
+p {
+    text-align: center;
+    color: #000f;
+    margin: 0;
+    padding: 0px;
+}
+.right-arrow {
+    display: inherit;
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 1.2rem;
+    margin: 0 10px;
+}
+.div1 p, .div2 p, .div3 p, .div4 p, .div5 p {
+    opacity: 0;
+    font-size: 1.2rem;
+}
+/* Only animate paragraph when an anchor inside the same div is hovered */
+.div1:has(.div1:hover) p, .div2:has(.div2:hover) p, .div3:has(.div3:hover) p, .div4:has(.div4:hover) p, .div5:has(.div5:hover) p {
+    /* smoother timing curve and slightly longer duration for fluid motion */
+    animation: hovering 1.2s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+    opacity: 1;
+    will-change: transform;
+}
+
+@keyframes hovering {
+    /* simple back-and-forth with an ease curve produces a smooth motion */
+    0% {
+        transform: translateX(-10px);
+    }
+    50% {
+        transform: translateX(2px);
+    }
+    100% {
+        transform: translateX(-10px);
+    }
+}
